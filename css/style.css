@@ -74,7 +74,8 @@ nav a.active { color: var(--pop); border-bottom: 1.5px solid var(--pop); }
 }
 
 .nav-dropdown-toggle:hover,
-.nav-dropdown-toggle.open { color: var(--pop); }
+.nav-dropdown-toggle.open,
+.nav-dropdown-toggle.active { color: var(--pop); }
 
 .nav-dropdown-toggle::after {
   content: '';
@@ -116,6 +117,7 @@ nav a.active { color: var(--pop); border-bottom: 1.5px solid var(--pop); }
 
 .nav-dropdown-menu a:last-child { border-bottom: none; }
 .nav-dropdown-menu a:hover { background: var(--cream); color: var(--pop); }
+.nav-dropdown-menu a.active { color: var(--pop); }
 
 /* HERO */
 .hero {

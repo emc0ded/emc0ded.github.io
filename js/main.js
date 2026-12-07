@@ -141,13 +141,17 @@ document.addEventListener('click', closeAllDropdowns);
    NAV — mark active page
 ───────────────────────────────────────── */
 (function markActiveNav() {
-  const path = window.location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('nav a').forEach(a => {
+  let path = window.location.pathname.split('/').pop() || 'index.html';
+  if (!path.includes('.')) path += '.html';
+  document.querySelectorAll('nav a, .nav-dropdown-menu a').forEach(a => {
     const href = a.getAttribute('href') || '';
-    if (href === path || (path === '' && href === 'index.html')) {
-      a.classList.add('active');
-    }
+    if (href === path) a.classList.add('active');
   });
+  // Highlight WORK on any work page
+  const workPages = ['social-media.html', 'web-design.html', 'development.html'];
+  if (workPages.includes(path)) {
+    document.querySelectorAll('.nav-dropdown-toggle').forEach(t => t.classList.add('active'));
+  }
 })();
 
 

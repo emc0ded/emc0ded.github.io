@@ -14,6 +14,7 @@
   --cream:        #f8f6f1;
   --light:        #eeeeee;
   --mid:          #999999;
+  --pop:          #961153;
   --font-hand:    'Just Me Again Down Here', cursive;
   --font-mono:    'Space Mono', monospace;
   --font-sans:    'Inter', sans-serif;
@@ -50,11 +51,11 @@ nav a {
   text-decoration: none;
   color: var(--fg);
   text-transform: uppercase;
-  transition: opacity 0.2s;
+  transition: color 0.2s;
 }
 
-nav a:hover { opacity: 0.4; }
-nav a.active { border-bottom: 1.5px solid var(--fg); }
+nav a:hover { color: var(--pop); }
+nav a.active { color: var(--pop); border-bottom: 1.5px solid var(--pop); }
 
 .nav-dropdown { position: relative; display: flex; align-items: center; }
 
@@ -69,17 +70,18 @@ nav a.active { border-bottom: 1.5px solid var(--fg); }
   display: flex;
   align-items: center;
   gap: 5px;
-  transition: opacity 0.2s;
+  transition: color 0.2s;
 }
 
-.nav-dropdown-toggle:hover { opacity: 0.4; }
+.nav-dropdown-toggle:hover,
+.nav-dropdown-toggle.open { color: var(--pop); }
 
 .nav-dropdown-toggle::after {
   content: '';
   display: inline-block;
   width: 6px; height: 6px;
-  border-right: 1.5px solid var(--fg);
-  border-bottom: 1.5px solid var(--fg);
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
   transform: rotate(45deg) translateY(-2px);
   transition: transform 0.2s;
 }
@@ -113,7 +115,7 @@ nav a.active { border-bottom: 1.5px solid var(--fg); }
 }
 
 .nav-dropdown-menu a:last-child { border-bottom: none; }
-.nav-dropdown-menu a:hover { background: var(--cream); }
+.nav-dropdown-menu a:hover { background: var(--cream); color: var(--pop); }
 
 /* HERO */
 .hero {
@@ -564,7 +566,8 @@ a.desktop-mockup:hover .imac-body {
 }
 
 .about-email:hover {
-  background: var(--fg);
+  background: var(--pop);
+  border-color: var(--pop);
   color: var(--bg);
 }
 
@@ -644,10 +647,10 @@ a.desktop-mockup:hover .imac-body {
   text-decoration: none;
   border-bottom: 1px solid var(--fg);
   padding-bottom: 2px;
-  transition: opacity 0.2s;
+  transition: color 0.2s, border-color 0.2s;
 }
 
-.project-link:hover { opacity: 0.4; }
+.project-link:hover { color: var(--pop); border-color: var(--pop); }
 
 /* BACK LINK */
 .back-link {
@@ -663,7 +666,7 @@ a.desktop-mockup:hover .imac-body {
   transition: color 0.2s;
 }
 
-.back-link:hover { color: var(--fg); }
+.back-link:hover { color: var(--pop); }
 .back-link::before { content: '←'; font-size: 14px; }
 
 /* BOTTOM NAV */
@@ -702,7 +705,7 @@ footer {
   transition: color 0.2s;
 }
 
-.footer-links a:hover { color: var(--fg); }
+.footer-links a:hover { color: var(--pop); }
 
 .footer-copy { font-family: var(--font-mono); font-size: 10px; color: var(--mid); }
 

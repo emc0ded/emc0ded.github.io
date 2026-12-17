@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pacer — Case Study — emily herbert</title>
+  <title>Pacer — Case Study — emily montgomery</title>
+  <meta name="description" content="Pacer: a native SwiftUI running app for iPhone and Apple Watch with an AI coach, prompt-to-route and route safety ratings.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 
   <!--
   ═══════════════════════════════════════════════════
@@ -28,19 +29,23 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
     :root {
-      --bg:           #111111;
-      --card:         #1A1A1A;
-      --border:       #252525;
-      --text:         #FFFFFF;
-      --secondary:    #888888;
-      --muted:        #444444;
-      --accent:       #E8F400;
-      --accent-text:  #111111;
-      --bebas:        'Bebas Neue', sans-serif;
-      --mono:         'IBM Plex Mono', monospace;
-      --body:         'DM Sans', sans-serif;
-      --r-card:       10px;
-      --r-chip:       8px;
+      /* Pacer "Pulse" light mode */
+      --bg:           #E8E8EC;
+      --card:         #DCDCE0;
+      --border:       #CBCBD1;
+      --text:         #121212;
+      --secondary:    #55555D;
+      --muted:        #9A9AA2;
+      --accent:       #FF3D8B;
+      --pink:         #FF3D8B;
+      --lime:         #C6F432;
+      --accent-text:  #121212;
+      --bebas:        'Space Grotesk', 'Inter', sans-serif;
+      --mono:         'Inter', system-ui, sans-serif;
+      --body:         'Inter', system-ui, sans-serif;
+      --nums:         -apple-system, 'SF Pro Display', system-ui, sans-serif;
+      --r-card:       20px;
+      --r-chip:       12px;
       --r-pill:       50px;
     }
 
@@ -785,6 +790,115 @@
     .page-footer-right a:hover { color: var(--text); }
 
 
+    /* ── REBUILD (v2) ── */
+    .rebuild-intro {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      margin-bottom: 56px;
+    }
+    .rebuild-intro p {
+      font-size: 15px;
+      color: var(--secondary);
+      line-height: 1.85;
+      margin-bottom: 14px;
+    }
+    .rebuild-intro p strong { color: var(--text); font-weight: 400; }
+    .rebuild-intro.one { grid-template-columns: 1fr; max-width: 820px; }
+    .rcard-label.pink { color: var(--pink); }
+    .swatches { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .swatch {
+      display: flex; flex-direction: column; gap: 8px;
+      font-family: var(--mono); font-size: 9px; letter-spacing: 0.12em;
+      text-transform: uppercase; color: var(--secondary);
+    }
+    .swatch i {
+      display: block; width: 64px; height: 40px;
+      border-radius: var(--r-chip); border: 1px solid var(--border);
+    }
+    .v1-divider {
+      max-width: 1360px; margin: 0 auto; padding: 48px 80px 0;
+    }
+    .v2-gallery {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      margin-bottom: 56px;
+    }
+    .v2-shot { margin: 0; }
+    .v2-shot img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+    }
+    .v2-shot figcaption {
+      font-family: var(--mono);
+      font-size: 9px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--secondary);
+      margin-top: 14px;
+    }
+    .hero-links { display: flex; gap: 24px; margin-top: 22px; }
+    .hero-links a {
+      font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--secondary); transition: color 0.2s;
+    }
+    .hero-links a:hover { color: var(--text); }
+    .hero-cta.soon { cursor: default; }
+    .hero-cta.soon:hover { opacity: 1; }
+
+    /* ── LIGHT MODE OVERRIDES ── */
+    body { font-weight: 400; }
+    .hero-title {
+      font-weight: 700;
+      font-size: clamp(76px, 10vw, 150px);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+    }
+    .section-title, .rcard h3, .tl-right h3, .port-col h3, .fcard-title {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .section-num, .tl-step { font-weight: 700; letter-spacing: -0.03em; }
+    .label, .pill, .rcard-label, .tl-tag, .callout-txt, .dlv-title,
+    .pullquote-attr, .page-footer-left, .page-footer-right a, .pnav-back, .pnav-id,
+    .hero-links a, .v2-shot figcaption, .hero-stat-lbl, .swatch, .ai-sub-label {
+      font-weight: 600;
+    }
+    .hero-stat-val { font-family: var(--nums); font-weight: 700; letter-spacing: -0.02em; }
+    .pill.accent, .hero-cta {
+      background: var(--lime);
+      border-color: var(--lime);
+      color: #121212;
+      font-weight: 700;
+    }
+    .pill { background: var(--card); border-color: transparent; }
+    .hero-stats, .research-grid, .deliverables { background: var(--bg); border: none; gap: 12px; }
+    .hero-stat, .rcard, .dlv { background: var(--card); border-radius: var(--r-card); border: none; }
+    .hero-stats { overflow: visible; }
+    .hero-stat { border-right: none; }
+    .hero-mockup { background: var(--card); border: none; }
+    .v2-shot img { border: none; box-shadow: 0 10px 30px rgba(18,18,18,0.08); }
+    .source-list li::before { color: var(--pink); }
+    .rcard p, .tl-right p, .port-col p, .rebuild-intro p, .hero-tagline { color: var(--secondary); }
+    .swatch i { border-color: var(--border); }
+    .pullquote-text { font-weight: 700; letter-spacing: -0.02em; font-size: clamp(30px, 4vw, 52px); }
+    .hero-left { min-width: 0; }
+    .app-gallery-frame { width: 280px; aspect-ratio: auto; border: none; border-radius: 28px; box-shadow: 0 10px 30px rgba(18,18,18,0.08); }
+    .app-gallery-frame img { height: auto; }
+    .hero-eyebrow { flex-wrap: wrap; }
+    @media (max-width: 600px) {
+      .hero { padding: 96px 20px 56px; }
+      .wrap { padding: 56px 20px; }
+      .hero-stat { padding: 18px 16px; }
+      .hero-stat-val { font-size: 44px; }
+      .section-num { font-size: 56px; }
+      .section-title { font-size: 32px; }
+    }
+
     /* ── RESPONSIVE ── */
     @media (max-width: 1000px) {
       .hero {
@@ -795,6 +909,9 @@
       .wrap { padding: 72px 40px; }
       .pnav { padding: 0 24px; }
       .research-grid { grid-template-columns: 1fr; }
+      .rebuild-intro { grid-template-columns: 1fr; gap: 24px; }
+      .v2-gallery { grid-template-columns: repeat(2, 1fr); }
+      .v1-divider { padding: 40px 40px 0; }
       .rcard.span2, .rcard.span3 { grid-column: span 1; }
       .tl-item { grid-template-columns: 80px 1px 1fr; gap: 0 24px; }
       .tl-step { font-size: 32px; }
@@ -824,22 +941,23 @@
     <div class="hero-left">
       <div class="hero-eyebrow">
         <span class="label">// Product Highlight</span>
-        <span class="pill accent">v1.2.0</span>
-        <span class="pill">App Store</span>
+        <span class="pill accent">v2 — Native</span>
+        <span class="pill">SwiftUI</span>
+        <span class="pill">Apple Watch</span>
       </div>
 
       <h1 class="hero-title">PACER</h1>
 
-      <p class="hero-tagline">A subscription-free running companion. Route creation, AI coaching, and adaptive training plans built for runners who are tired of paying monthly for features that should just exist.</p>
+      <p class="hero-tagline">A running app for women, rebuilt from scratch as a native iPhone and Apple Watch app. Describe a run and get a route, see how safe it looks by day and after dark, get coached by AI after every run, and share it with the friends you choose, never the public.</p>
 
       <div class="hero-stats">
         <div class="hero-stat">
-          <div class="hero-stat-val">3</div>
+          <div class="hero-stat-val">4</div>
           <div class="hero-stat-lbl">AI Features</div>
         </div>
         <div class="hero-stat">
-          <div class="hero-stat-val">0</div>
-          <div class="hero-stat-lbl">Subscriptions</div>
+          <div class="hero-stat-val">2</div>
+          <div class="hero-stat-lbl">Devices</div>
         </div>
         <div class="hero-stat">
           <div class="hero-stat-val">1</div>
@@ -847,14 +965,16 @@
         </div>
       </div>
 
-      <a href="https://apps.apple.com/us/app/pacer-running-companion/id6772285606" target="_blank" rel="noopener" class="hero-cta">
-        Download on App Store →
-      </a>
+      <span class="hero-cta soon">Coming soon to the App Store</span>
+      <div class="hero-links">
+        <a href="pacer/privacy/">Privacy Policy</a>
+        <a href="pacer/support/">Support</a>
+      </div>
     </div>
 
     <div class="hero-right">
       <div class="hero-mockup">
-        <img src="assets/pacerpics/heroscreen.png" alt="Pacer app screenshot">
+        <img src="assets/pacerv2/run.webp" alt="Pacer Run tab with the Start button and activity picker on a black and white map">
       </div>
     </div>
 
@@ -862,7 +982,99 @@
 
 
   <!-- ════════════════════════════════════
-       02 — RESEARCH
+       00 — THE REBUILD (v2, native)
+  ════════════════════════════════════ -->
+  <div class="section-outer">
+  <div class="wrap">
+
+    <div class="section-head">
+      <span class="section-num">00</span>
+      <div class="section-meta">
+        <span class="label">// Pacer v2 — 2026</span>
+        <h2 class="section-title">Rebuilt Native</h2>
+      </div>
+    </div>
+
+    <div class="rebuild-intro one">
+      <p>v1 had no subscription. v2 has an optional one called Pacer Plus, but <strong>you can still get a lot out of the free version</strong>: run tracking, routes, a weekly AI coaching check-in, the friends feed, and all of the safety features. Plus adds unlimited coaching and saved routes, prompt-to-route and training plans.</p>
+    </div>
+
+    <div class="v2-gallery">
+      <figure class="v2-shot">
+        <img src="assets/pacerv2/ask-route.webp" alt="Ask for a route screen showing three 5K loop options with day and after dark safety ratings" loading="lazy">
+        <figcaption>// Ask for a route</figcaption>
+      </figure>
+      <figure class="v2-shot">
+        <img src="assets/pacerv2/route-builder.webp" alt="Route builder with a 1.39 mile loop drawn in pink on a black and white map" loading="lazy">
+        <figcaption>// Route builder</figcaption>
+      </figure>
+      <figure class="v2-shot">
+        <img src="assets/pacerv2/home.webp" alt="Home tab with the weekly goal chart and a 15 week half marathon training plan" loading="lazy">
+        <figcaption>// Weekly goal + training plan</figcaption>
+      </figure>
+      <figure class="v2-shot">
+        <img src="assets/pacerv2/safety-check.webp" alt="Safety check settings with expected run time, grace period and location sharing" loading="lazy">
+        <figcaption>// Safety check</figcaption>
+      </figure>
+    </div>
+
+    <div class="research-grid">
+
+      <div class="rcard">
+        <span class="rcard-label">// AI Coach</span>
+        <h3>Coached by Claude</h3>
+        <p>Post-run coaching on pace, elevation and how the run felt, plus training plans built from a race distance and date. Claude is called from Firebase Cloud Functions, and it only sees your run stats, not your location.</p>
+      </div>
+
+      <div class="rcard">
+        <span class="rcard-label">// Prompt-to-Route</span>
+        <h3>Prompt-to-Route</h3>
+        <p>Type something like "a flat 5K loop past the river" and Pacer builds a route snapped to real roads and paths with Mapbox.</p>
+      </div>
+
+      <div class="rcard">
+        <span class="rcard-label pink">// Route Safety</span>
+        <h3>Safety Ratings</h3>
+        <p>Every route gets a safety rating for daytime and for after dark, from open map data on lighting, footpaths, road speeds and open shops. Claude explains what's behind each score.</p>
+      </div>
+
+      <div class="rcard">
+        <span class="rcard-label">// Friends Feed</span>
+        <h3>Friends Feed</h3>
+        <p>Runs are shared with friends only, with photos, kudos and comments. The map is trimmed at the start and end so it doesn't show where you live.</p>
+      </div>
+
+      <div class="rcard">
+        <span class="rcard-label pink">// Safety Checks</span>
+        <h3>Safety Checks</h3>
+        <p>Turn on a safety check, pick up to five friends and a finish time. If you don't check in, they get an alert with your last location.</p>
+      </div>
+
+      <div class="rcard">
+        <span class="rcard-label">// On the Run</span>
+        <h3>On the Run</h3>
+        <p>A native Apple Watch app with MapKit, Live Activities on the Lock Screen and Dynamic Island, and spoken splits so you don't have to keep checking your phone.</p>
+      </div>
+
+      <div class="rcard span3">
+        <span class="rcard-label">// Design System</span>
+        <h3>Pulse</h3>
+        <p>Space Grotesk headings, Inter body and SF Pro for numbers, with lime and pink accents on soft gray in light mode or near-black in dark mode. I kept the maps black and white so the route stands out.</p>
+        <div class="swatches">
+          <span class="swatch"><i style="background:#121212"></i>#121212</span>
+          <span class="swatch"><i style="background:#C6F432"></i>#C6F432</span>
+          <span class="swatch"><i style="background:#FF3D8B"></i>#FF3D8B</span>
+          <span class="swatch"><i style="background:#E8E8EC"></i>#E8E8EC</span>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+  </div>
+
+  <!-- ════════════════════════════════════
+       01 — WHY I BUILT IT
   ════════════════════════════════════ -->
   <div class="section-outer">
   <div class="wrap">
@@ -870,51 +1082,13 @@
     <div class="section-head">
       <span class="section-num">01</span>
       <div class="section-meta">
-        <span class="label">// Research Dashboard</span>
-        <h2 class="section-title">Evidence Board</h2>
+        <span class="label">// The Idea</span>
+        <h2 class="section-title">Why I Built It</h2>
       </div>
     </div>
 
-    <div class="research-grid">
-
-      <div class="rcard">
-        <span class="rcard-label">// The Problem</span>
-        <h3>Paywalled by Design</h3>
-        <p>I kept planning my routes in Google Maps before every run because every running app I tried locked route creation behind a paywall. I hate subscription models. When I got the chance to build anything I wanted for a CS project, this was it.</p>
-      </div>
-
-      <div class="rcard span2">
-        <span class="rcard-label">// Inquiry Question</span>
-        <h3>How do you keep it free and still make it worth using?</h3>
-        <p>How do I build a running app with no subscriptions and no stripped-down free tier, while still making it powerful enough to feel genuinely worth using?</p>
-      </div>
-
-      <div class="rcard span3">
-        <span class="rcard-label">// Why It Mattered</span>
-        <h3>I Was the Target User</h3>
-        <p>Every design decision came from a frustration I'd actually felt. I wasn't guessing who I was building for. That made the research feel natural and the decisions feel obvious. When the problem is yours, you stop second-guessing.</p>
-      </div>
-
-      <div class="rcard span2">
-        <span class="rcard-label">// Sources Used</span>
-        <h3>Real Docs, Real APIs</h3>
-        <ul class="source-list">
-          <li>Apple HIG — iOS + watchOS guidelines</li>
-          <li>Capacitor docs — cross-platform native bridge</li>
-          <li>Firebase Firestore — onSnapshot real-time architecture</li>
-          <li>WatchConnectivity framework — sendMessage vs transferUserInfo</li>
-          <li>Mapbox GL JS — route creation and live GPS rendering</li>
-          <li>HealthKit workout session API</li>
-          <li>App Store Review Guidelines — sections 1.4, 5.1.1, 2.5.1</li>
-        </ul>
-      </div>
-
-      <div class="rcard">
-        <span class="rcard-label">// Source Verification</span>
-        <h3>Tested Against Live Review</h3>
-        <p>I got rejected twice. Once for a missing camera permission key (NSCameraUsageDescription) and once for not having an account deletion flow. Both were researched, fixed, and resubmitted. These guidelines weren't just something I read. They came up in a real review.</p>
-      </div>
-
+    <div class="rebuild-intro one">
+      <p>The first Pacer was a school project. I wanted a running app that didn't lock route creation behind a paywall, so I built one and got it on the App Store. This version is a new and improved redesign of that app, <strong>built with women in mind</strong>.</p>
     </div>
 
   </div>
@@ -922,7 +1096,7 @@
 
 
   <!-- ════════════════════════════════════
-       03 — PROCESS
+       02 — HOW IT GOT BUILT
   ════════════════════════════════════ -->
   <div class="section-outer">
   <div class="wrap">
@@ -930,7 +1104,7 @@
     <div class="section-head">
       <span class="section-num">02</span>
       <div class="section-meta">
-        <span class="label">// Process Share</span>
+        <span class="label">// Process</span>
         <h2 class="section-title">How It Got Built</h2>
       </div>
     </div>
@@ -939,94 +1113,43 @@
 
       <div class="tl-item">
         <div class="tl-left">
-          <span class="tl-step">00</span>
-          <span class="tl-tag default">Starting Scope</span>
+          <span class="tl-step">01</span>
+          <span class="tl-tag default">Original</span>
         </div>
         <div class="tl-spine"><div class="tl-dot"></div></div>
         <div class="tl-right">
-          <h3>PWA First</h3>
-          <p>Planned as a Progressive Web App to stay within realistic time constraints. No native tooling, no App Store. Just build and ship.</p>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-left">
-          <span class="tl-step">01</span>
-          <span class="tl-tag pivot">Pivot</span>
-        </div>
-        <div class="tl-spine"><div class="tl-dot accent"></div></div>
-        <div class="tl-right">
-          <h3>PWA → Native iOS</h3>
-          <p>Claude introduced me to Capacitor, which made going native possible without rewriting everything from scratch. It slowed things down early on, but it unlocked the Watch app, HealthKit, and a much better product overall. Totally worth it.</p>
+          <h3>Started as a PWA</h3>
+          <p>The original Pacer was a Progressive Web App built with Vue and Firebase. I later wrapped it in Capacitor so it could go on the App Store with an Apple Watch app.</p>
         </div>
       </div>
 
       <div class="tl-item">
         <div class="tl-left">
           <span class="tl-step">02</span>
-          <span class="tl-tag moment">Moment</span>
-        </div>
-        <div class="tl-spine"><div class="tl-dot green"></div></div>
-        <div class="tl-right">
-          <h3>The Map Worked</h3>
-          <p>My classmates thought I was being too ambitious. The moment the Mapbox map loaded with live GPS data, I knew it was going to work. That was the turning point.</p>
-          <div class="tl-screenshot">
-            <img src="assets/pacerpics/runroute.png" alt="Mapbox route screen">
-          </div>
-        </div>
-      </div>
-
-      <div class="tl-item">
-        <div class="tl-left">
-          <span class="tl-step">03</span>
-          <span class="tl-tag pivot">Pivot</span>
+          <span class="tl-tag pivot">Now</span>
         </div>
         <div class="tl-spine"><div class="tl-dot accent"></div></div>
         <div class="tl-right">
-          <h3>Emoji → Color Scale</h3>
-          <p>The original effort rating used emojis (😴→💀) and it just felt too playful for what I was going for. I swapped it out for a color gradient, green for easy runs and red for max effort. It was a gut call, not user testing. Same function, completely different feel.</p>
-          <div class="tl-screenshot">
-            <img src="assets/pacerpics/rating.png" alt="Feel rating color scale">
-          </div>
+          <h3>Fully Native</h3>
+          <p>This version is rebuilt from scratch in SwiftUI, with a native Apple Watch app. Background GPS, Apple Health, Live Activities and the Watch all work much more reliably than they did through the web wrapper.</p>
         </div>
       </div>
 
-      <div class="tl-item">
-        <div class="tl-left">
-          <span class="tl-step">04</span>
-          <span class="tl-tag default">Fix</span>
-        </div>
-        <div class="tl-spine"><div class="tl-dot"></div></div>
-        <div class="tl-right">
-          <h3>Coaching Was Generic</h3>
-          <p>The early coaching responses were generic and honestly not that helpful. Adding the feel rating changed that. It feeds directly into the Claude prompt, so if you rated the run a 5 (max effort), the response focuses on recovery. A 1 means you probably have more in the tank.</p>
-        </div>
-      </div>
+    </div>
 
-      <div class="tl-item">
-        <div class="tl-left">
-          <span class="tl-step">05</span>
-          <span class="tl-tag reject">Rejection</span>
-        </div>
-        <div class="tl-spine"><div class="tl-dot red"></div></div>
-        <div class="tl-right">
-          <h3>Two App Store Rejections</h3>
-          <p>First rejection was for a missing camera permission key. Second was for not having an account deletion option. I looked both up in the review guidelines, made the fixes, and resubmitted. Getting rejected is just part of shipping something real.</p>
-        </div>
+    <div class="research-grid" style="margin-top: 48px;">
+      <div class="rcard span3">
+        <span class="rcard-label">// Tools</span>
+        <h3>What I Used</h3>
+        <ul class="source-list">
+          <li>Xcode, SwiftUI and watchOS</li>
+          <li>Firebase: Sign in with Apple, Firestore, Storage, Cloud Functions, App Check</li>
+          <li>Mapbox on iPhone, MapKit on Apple Watch</li>
+          <li>Claude API for the AI coach, called from Cloud Functions</li>
+          <li>StoreKit 2 for Pacer Plus</li>
+          <li>Claude Code to help plan features, write Swift and Cloud Functions, and review pull requests</li>
+        </ul>
       </div>
-
-      <div class="tl-item">
-        <div class="tl-left">
-          <span class="tl-step">06</span>
-          <span class="tl-tag default">Next</span>
-        </div>
-        <div class="tl-spine"><div class="tl-dot"></div></div>
-        <div class="tl-right">
-          <h3>What's Not Done Yet</h3>
-          <p>The coaching and training plan features don't fully connect yet, which is the next thing I want to tackle. Social features and nutrition tracking are on the list too. The app shipped. There's still more to build.</p>
-        </div>
-      </div>
-
     </div>
 
   </div>
@@ -1034,118 +1157,13 @@
 
 
   <!-- ════════════════════════════════════
-       04 — AI + BUILD
+       03 — PORTFOLIO
   ════════════════════════════════════ -->
   <div class="section-outer">
   <div class="wrap">
 
     <div class="section-head">
       <span class="section-num">03</span>
-      <div class="section-meta">
-        <span class="label">// AI Tools + Prompt Experiments</span>
-        <h2 class="section-title">AI in the Build</h2>
-      </div>
-    </div>
-
-    <!-- A: AI as Build Partner -->
-    <div class="ai-sub">
-      <span class="ai-sub-label">// A — AI as Build Partner</span>
-      <div class="partner-grid">
-        <div class="partner-copy">
-          <p>Claude introduced me to <strong>Capacitor</strong>, wrote the Swift files for the watchOS app, and figured out the native plugin architecture for the Watch bridge. Without it, this project would have been a lot smaller.</p>
-          <p>The <strong>WatchBridgePlugin</strong> (a custom Capacitor plugin that fires JS events to avoid Firebase linking errors in the Watch target) was designed and debugged with AI help. Same goes for the Firebase Cloud Functions powering all three AI features.</p>
-          <p>Training plans, AI coaching, and the Apple Watch app all would have been cut if I'd worked solo. The vision was always mine. AI just made the execution possible.</p>
-        </div>
-        <div class="callout-list">
-          <div class="callout-item">
-            <div class="callout-badge">W</div>
-            <span class="callout-txt">watchOS app + Swift bridge files</span>
-          </div>
-          <div class="callout-item">
-            <div class="callout-badge">P</div>
-            <span class="callout-txt">WatchBridgePlugin (custom Capacitor plugin)</span>
-          </div>
-          <div class="callout-item">
-            <div class="callout-badge">F</div>
-            <span class="callout-txt">Firebase Cloud Functions for all 3 AI features</span>
-          </div>
-          <div class="callout-item">
-            <div class="callout-badge">X</div>
-            <span class="callout-txt">Xcode error debugging</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- B: AI as Product Feature -->
-    <div class="ai-sub">
-      <span class="ai-sub-label">// B — AI as Product Feature</span>
-      <div class="feature-grid">
-
-        <div class="fcard">
-          <div class="fcard-num">01</div>
-          <div class="fcard-title">Post-Run Coaching</div>
-          <p class="fcard-body">The first version gave generic running advice. I refined it with structured context about the run, a tone direction, and the feel rating. It re-fetches whenever you pick your feel rating, so the response actually matches how the run went.</p>
-          <div class="fcard-screenshot">
-            <img src="assets/pacerpics/coaching.png" alt="AI coaching screen">
-          </div>
-          <div class="prompt-block">
-            <span class="plabel">// Prompt rules</span>
-            Tone: warm, direct, expert — no bullet points<br>
-            Context: distance, pace, duration, feel rating<br>
-            Feel 5/5 → emphasize rest and recovery<br>
-            Feel 1/5 → encourage pushing further
-          </div>
-        </div>
-
-        <div class="fcard">
-          <div class="fcard-num">02</div>
-          <div class="fcard-title">Run Name Generation</div>
-          <p class="fcard-body">Prompted with distance, pace, and time of day. The token limit is set to 20 to keep names short. They should sound like something you'd actually want to save.</p>
-          <div class="fcard-screenshot">
-            <img src="assets/pacerpics/history.png" alt="Run history screen">
-          </div>
-          <div class="prompt-block">
-            <span class="plabel">// Example outputs</span>
-            "Harbor Tempo Loop"<br>
-            "Dawn Hills Run"<br>
-            "Lunch Break Five Miler"<br>
-            <br>
-            Max tokens: 20
-          </div>
-        </div>
-
-        <div class="fcard">
-          <div class="fcard-num">03</div>
-          <div class="fcard-title">Adaptive Training Plan</div>
-          <p class="fcard-body">Give it a race goal and a date, and it builds a full plan of up to 20 weeks from your recent run history. Every Monday, a second prompt looks at what you actually completed and how hard it felt, then adjusts the remaining weeks.</p>
-          <div class="fcard-screenshot">
-            <img src="assets/pacerpics/trainingplan.png" alt="Adaptive training plan screen">
-          </div>
-          <div class="prompt-block">
-            <span class="plabel">// Adaptation rules</span>
-            &lt;50% completion → reduce volume 15–20%<br>
-            Avg effort &gt;4 on easy runs → cut intensity<br>
-            Avg effort ≤2 → nudge volume up<br>
-            Output: strict JSON schema → Firestore
-          </div>
-        </div>
-
-      </div>
-    </div>
-
-  </div>
-  </div>
-
-
-  <!-- ════════════════════════════════════
-       05 — PORTFOLIO
-  ════════════════════════════════════ -->
-  <div class="section-outer">
-  <div class="wrap">
-
-    <div class="section-head">
-      <span class="section-num">04</span>
       <div class="section-meta">
         <span class="label">// Portfolio</span>
         <h2 class="section-title">Product Highlight</h2>
@@ -1162,9 +1180,7 @@
           <div class="watch-frame">
             <div class="watch-crown"></div>
             <div class="watch-screen watch-slideshow">
-              <img src="assets/pacerpics/runscreen1.png" alt="Watch run screen" class="watch-slide active">
-              <img src="assets/pacerpics/runscreen2.png" alt="Watch run screen" class="watch-slide">
-              <img src="assets/pacerpics/runscreen3.png" alt="Watch run screen" class="watch-slide">
+              <img src="assets/pacerv2/watch-run.webp" alt="Pacer on Apple Watch during a run showing time, distance, pace and heart rate" class="watch-slide active">
             </div>
           </div>
         </div>
@@ -1172,39 +1188,39 @@
 
       <!-- Phone frame -->
       <div class="app-gallery-phone">
-        <span class="label" style="margin-bottom: 20px;">// Achievements &amp; Settings</span>
-        <div class="app-gallery-frame"><img src="assets/pacerpics/achievements.png" alt="Achievements screen"></div>
+        <span class="label" style="margin-bottom: 20px;">// Achievements and Profile</span>
+        <div class="app-gallery-frame"><img src="assets/pacerv2/profile.webp" alt="Profile tab with run totals, a Share profile button and the achievements grid" loading="lazy"></div>
       </div>
 
     </div>
 
     <div class="pullquote">
       <p class="pullquote-text">"<em>AI is an incredible tool</em> as long as you have a good vision. It made things possible that would have taken months on my own."</p>
-      <p class="pullquote-attr">— Emily Herbert, Developer</p>
+      <p class="pullquote-attr">— Emily Montgomery, Developer</p>
     </div>
 
     <div class="port-grid">
       <div class="port-col">
         <h3>Design Language</h3>
-        <p>The design system came straight from this portfolio: dark theme, Bebas Neue, and the <strong>#E8F400 accent</strong>. Applied to a running app, it ended up feeling clean and sporty. That was the vibe I was going for.</p>
-        <p><strong>Biggest design decision:</strong> swapping the emoji ratings for a color scale. Emojis felt out of place in an app meant to feel focused and athletic. Changing that one thing shifted the whole tone.</p>
+        <p>v1's design system came straight from this portfolio: dark theme, Bebas Neue, and a <strong>#E8F400 accent</strong>. It ended up feeling clean and sporty for a running app. For v2 I moved to <strong>Pulse</strong>: lime #C6F432 and pink #FF3D8B on #121212.</p>
+        <p><strong>Biggest design decision:</strong> swapping the emoji ratings for a color scale. Emojis felt out of place in an app I wanted to feel focused and athletic, and changing them made a bigger difference than I expected.</p>
         <p>I'm most proud of the visual design and the route creation feature, which is the reason I built this in the first place.</p>
       </div>
       <div class="port-col">
         <h3>What I Learned</h3>
-        <p>AI really does level the playing field. It helped me build things that would have taken months on my own. But <strong>the vision still has to come from you.</strong> Every call about what felt right, what needed to change, what to cut entirely — that was always mine.</p>
-        <p>The gap isn't technical anymore. It's knowing what you want to build and caring enough about it to make the right calls.</p>
+        <p>AI helped me build things that would have taken months on my own. I still had to <strong>know what I wanted</strong>, though, and make the calls about what felt right, what needed to change, and what to cut.</p>
+        <p>The biggest thing I learned is that knowing what you want to build matters as much as knowing how to code it.</p>
       </div>
     </div>
 
-    <span class="label" style="margin-bottom: 24px;">// Final Deliverables</span>
+    <span class="label" style="margin-bottom: 24px;">// Final Deliverables — v1</span>
     <div class="deliverables">
 
       <div class="dlv">
         <div class="dlv-dot"></div>
         <div class="dlv-body">
           <span class="dlv-title">iOS App</span>
-          <span class="dlv-desc">Pacer: Running Companion, live on the App Store</span>
+          <span class="dlv-desc">Pacer: Running Companion, shipped to the App Store</span>
         </div>
       </div>
 
@@ -1273,9 +1289,10 @@
   <!-- ── FOOTER ── -->
   <div class="page-footer-wrap">
     <footer class="page-footer">
-      <span class="page-footer-left">Pacer: Running Companion — v1.2.0 — emc0ded</span>
+      <span class="page-footer-left">Pacer — v2, native — emc0ded</span>
       <div class="page-footer-right">
-        <a href="https://emc0ded.github.io/pacer/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="pacer/privacy/">Privacy Policy</a>
+        <a href="pacer/support/">Support</a>
         <a href="development.html">← Back to Development</a>
       </div>
     </footer>
